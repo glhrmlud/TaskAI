@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário</title>
+  <link rel="stylesheet" href="./css/card.css">
+  <link rel="stylesheet" href="./css/chat.css">
+</head>
+<body>
+  <div class="ai-container">
+    <!-- Área da Resposta -->
+    <div class="response-card">
+        <div class="response-header">
+            <span class="ai-badge">IA</span>
+            <span class="response-title">Resposta</span>
+        </div>
+        <div id="ai-resp">
+        </div>
+    </div>
+
+    <!-- Formulário com IDs mantidos -->
+    <form id="ai-form">
+        <textarea id="prompt" placeholder="Digite seu texto aqui:" rows="1"></textarea>
+        <button type="submit">
+            <span>Enviar</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+        </button>
+    </form>
+
+  </div>
+
+    <script>
+      // Ajusta a altura da caixa automaticamente conforme o texto é digitado
+      const promptInput = document.getElementById('prompt');
+      
+      promptInput.addEventListener('input', () => {
+          promptInput.style.height = 'auto';
+          promptInput.style.height = promptInput.scrollHeight + 'px';
+      });
+
+
+      promptInput.addEventListener('keydown', function(event) {
+        // Verifica se apertou Enter SEM a tecla Shift pressionada
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault(); // Impede a quebra de linha padrão
+          const form = document.getElementById('ai-form');
+          form.requestSubmit();  // Dispara o envio do formulário de forma nativa
+        }
+      });
+    </script>
+  <script src="./js/chat.js"></script>
+</body>
+</html>
